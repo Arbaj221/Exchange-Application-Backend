@@ -46,8 +46,8 @@ def get_module_permissions(
     db: Session,
     search: str = None,
     is_active: bool = None,
-    page: int = 1,
-    limit: int = 20,
+    page: int | None = None,
+    limit: int | None = None,
 ):
 
     query = db.query(ModulePermission)

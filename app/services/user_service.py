@@ -119,6 +119,36 @@ def get_users(
         "total": total,
     }
 
+def get_user_list(
+    db: Session,
+    is_active: bool | None = None,
+):
+    query = db.query(
+        User.id,
+        User.email,
+    )
+
+    query = query.filter(
+        User.is_deleted == False
+    )
+
+    if is_active is not None:
+        query = query.filter(
+            User.is_active == is_active
+        )
+
+    users = (
+        query.order_by(User.email.asc())
+        .all()
+    )
+
+    return [
+        {
+            "id": user.id,
+            "email": user.email,
+        }
+        for user in users
+    ]
 
 def get_user(db: Session, user_id: int):
     return db.query(User).filter(User.id == user_id, User.is_deleted == False).first()

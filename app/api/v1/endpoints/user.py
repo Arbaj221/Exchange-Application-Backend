@@ -19,6 +19,7 @@ from app.schemas.user import (
 
 from app.services.user_service import (
     create_user,
+    get_user_list,
     get_users,
     get_user,
     update_user,
@@ -107,6 +108,21 @@ def read_all(
         message="Users fetched successfully"
     )
 
+@router.get("/list")
+def user_list(
+    is_active: Optional[bool] = None,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    users = get_user_list(
+        db=db,
+        is_active=is_active,
+    )
+
+    return success_response(
+        data=users,
+        message="User list fetched successfully",
+    )
 
 @router.get("/{user_id}")
 def read_one(
